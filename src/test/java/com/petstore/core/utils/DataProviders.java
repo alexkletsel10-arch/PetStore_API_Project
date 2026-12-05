@@ -1,5 +1,6 @@
 package com.petstore.core.utils;
 
+import com.petstore.dto.UserDto;
 import org.testng.annotations.DataProvider;
 
 import java.io.BufferedReader;
@@ -10,6 +11,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class DataProviders {
 
@@ -96,6 +98,118 @@ public class DataProviders {
                     list.add(new Object[]{body.toString()});
                 }
                 fileName = reader.readLine();
+            }
+        }
+
+        return list.iterator();
+    }
+
+    @DataProvider(name = "invalidOrderIds")
+    public static Iterator<Object[]> invalidOrderIds() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/invalidOrderIds.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+
+                if (!split[0].isBlank()) {
+                    list.add(new Object[]{split[0]});
+                }
+
+                line = reader.readLine();
+            }
+        } catch (FileNotFoundException exception) {
+            throw new IOException("Could not open test data CSV: " + file, exception);
+        }
+
+        if (list.isEmpty()) {
+            throw new IOException("No test data found in CSV: " + file);
+        }
+
+        return list.iterator();
+    }
+
+    @DataProvider(name = "validUsers")
+    public static Iterator<Object[]> validUsers() throws IOException {
+        List<UserDto> users = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/validUsers.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+
+                UserDto user = UserDto.builder()
+                        .id(ThreadLocalRandom.current().nextInt(1, Integer.MAX_VALUE))
+                        .username(split[0])
+                        .firstName(split[1])
+                        .lastName(split[2])
+                        .email(split[3])
+                        .password(split[4])
+                        .phone(split[5])
+                        .userStatus(Integer.parseInt(split[6]))
+                        .build();
+                users.add(user);
+
+                line = reader.readLine();
+            }
+        }
+
+        List<Object[]> list = new ArrayList<>();
+        list.add(new Object[]{users.toArray(new UserDto[0])});
+        return list.iterator();
+    }
+
+    @DataProvider(name = "validUser")
+    public static Iterator<Object[]> validUser() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/validUsers.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+
+                UserDto user = UserDto.builder()
+                        .id(ThreadLocalRandom.current().nextInt(1, Integer.MAX_VALUE))
+                        .username(split[0])
+                        .firstName(split[1])
+                        .lastName(split[2])
+                        .email(split[3])
+                        .password(split[4])
+                        .phone(split[5])
+                        .userStatus(Integer.parseInt(split[6]))
+                        .build();
+                list.add(new Object[]{user});
+
+                line = reader.readLine();
+            }
+        }
+
+        return list.iterator();
+    }
+
+    @DataProvider(name = "nonExistingUsernames")
+    public static Iterator<Object[]> nonExistingUsernames() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/nonExistingUsernames.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+
+                if (!split[0].isBlank()) {
+                    list.add(new Object[]{split[0]});
+                }
+
+                line = reader.readLine();
             }
         }
 

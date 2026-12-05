@@ -12,7 +12,7 @@ import lombok.ToString;
 
 public class UserDto {
     int id;
-    String userName;
+    String username;
     String firstName;
     String lastName;
     String email;

@@ -1,4 +1,4 @@
-package com.petstore.core.restassured;
+package com.petstore.core.restassured.pet;
 
 import com.petstore.constants.ApiEndpoints;
 import com.petstore.core.PetDataFactory;

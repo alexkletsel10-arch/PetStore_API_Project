@@ -1,4 +1,4 @@
-package com.petstore.core.restassured;
+package com.petstore.core.restassured.pet;
 
 import com.petstore.constants.ApiEndpoints;
 import com.petstore.core.PetDataFactory;
@@ -9,22 +9,18 @@ import io.restassured.http.ContentType;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.lang.reflect.Method;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
+import static org.testng.Assert.assertEquals;
 
-public class DeletePetTest extends TestBase {
+public class UpdatePetWithFormDataTest extends TestBase {
     private long petId;
 
     @BeforeMethod
-    public void createPetPrecondition(Method method) {
-        if (!"deletePetByIdSuccessTest".equals(method.getName())) {
-            return;
-        }
-
+    public void createPetPrecondition() {
         PetDto newPet = PetDto.builder()
                 .id(ThreadLocalRandom.current().nextLong(1L, 1L << 53))
                 .category(PetDataFactory.createCategory())
@@ -52,19 +48,25 @@ public class DeletePetTest extends TestBase {
     }
 
     @Test
-    public void deletePetByIdSuccessTest() {
+    public void updatePetWithFormDataSuccessTest() {
+        String updatedName = "Updated Sammie";
+        String updatedStatus = "sold";
+
         given()
+                .contentType(ContentType.URLENC)
                 .accept(ContentType.JSON)
                 .pathParam("petId", petId)
+                .formParam("name", updatedName)
+                .formParam("status", updatedStatus)
                 .when()
-                .delete(ApiEndpoints.PET_BY_ID_URL)
+                .post(ApiEndpoints.PET_BY_ID_URL)
                 .then()
                 .log().status()
                 .log().body()
                 .assertThat()
                 .statusCode(200);
 
-        given()
+        PetDto retrievedPet = given()
                 .accept(ContentType.JSON)
                 .pathParam("petId", petId)
                 .when()
@@ -72,25 +74,31 @@ public class DeletePetTest extends TestBase {
                 .then()
                 .log().status()
                 .log().body()
-                .assertThat()
-                .statusCode(404);
-    }
+                .statusCode(200)
+                .extract().as(PetDto.class);
 
-    @Test(dataProvider = "invalidPetIds", dataProviderClass = DataProviders.class)
-    public void deletePetByInvalidIdNegativeTest(String invalidPetId) {
-        // Swagger documents HTTP 400 for an invalid ID.
-        // The live API returns HTTP 404 with a NumberFormatException message.
-        given()
-                .accept(ContentType.JSON)
-                .urlEncodingEnabled(true)
-                .pathParam("petId", invalidPetId)
-                .log().uri()
-                .when()
-                .delete(ApiEndpoints.PET_BY_ID_URL)
-                .then()
-                .log().status()
-                .log().body()
-                .assertThat()
-                .statusCode(404);
+        assertEquals(retrievedPet.getId(), petId, "Retrieved pet ID should match the created pet ID");
+        assertEquals(retrievedPet.getName(), updatedName, "Retrieved pet name should match the updated name");
+        assertEquals(retrievedPet.getStatus(), updatedStatus, "Retrieved pet status should match the updated status");
     }
+      // Swagger documents HTTP 405 Invalid input.
+      // All 16 tested input combinations returned HTTP 200.
+      // The documented error could not be reproduced.
+
+//    @Test(dataProvider = "invalidPetFormData", dataProviderClass = DataProviders.class)
+//    public void updatePetWithInvalidFormDataNegativeTest(String invalidName, String invalidStatus) {
+//        given()
+//                .contentType(ContentType.URLENC)
+//                .accept(ContentType.JSON)
+//                .pathParam("petId", petId)
+//                .formParam("name", invalidName)
+//                .formParam("status", invalidStatus)
+//                .when()
+//                .post(ApiEndpoints.PET_BY_ID_URL)
+//                .then()
+//                .log().status()
+//                .log().body()
+//                .assertThat()
+//                .statusCode(405);
+//    }
 }
