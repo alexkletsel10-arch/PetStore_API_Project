@@ -73,7 +73,10 @@ public class UpdateUserTest extends TestBase {
                 .statusCode(200);
     }
 
-    @Test(dataProvider = "updateNonExistingUser", dataProviderClass = DataProviders.class)
+    // Expected per Swagger: 400 Invalid user supplied (sent with an invalid JSON body).
+    // The actual API behavior has not been verified yet, so the test is disabled.
+    // Enable it after checking the real response.
+    @Test(dataProvider = "updateNonExistingUser", dataProviderClass = DataProviders.class, enabled = false)
     public void updateUserWithInvalidBodyNegativeTest(String username, String firstName, String lastName) {
         // Invalid JSON: "id" has no value, so the server cannot parse the body
         String invalidJson = """

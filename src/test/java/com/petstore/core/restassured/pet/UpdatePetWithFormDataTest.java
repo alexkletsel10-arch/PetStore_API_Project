@@ -81,24 +81,24 @@ public class UpdatePetWithFormDataTest extends TestBase {
         assertEquals(retrievedPet.getName(), updatedName, "Retrieved pet name should match the updated name");
         assertEquals(retrievedPet.getStatus(), updatedStatus, "Retrieved pet status should match the updated status");
     }
-      // Swagger documents HTTP 405 Invalid input.
-      // All 16 tested input combinations returned HTTP 200.
-      // The documented error could not be reproduced.
-
-//    @Test(dataProvider = "invalidPetFormData", dataProviderClass = DataProviders.class)
-//    public void updatePetWithInvalidFormDataNegativeTest(String invalidName, String invalidStatus) {
-//        given()
-//                .contentType(ContentType.URLENC)
-//                .accept(ContentType.JSON)
-//                .pathParam("petId", petId)
-//                .formParam("name", invalidName)
-//                .formParam("status", invalidStatus)
-//                .when()
-//                .post(ApiEndpoints.PET_BY_ID_URL)
-//                .then()
-//                .log().status()
-//                .log().body()
-//                .assertThat()
-//                .statusCode(405);
-//    }
+    // Known API issue (documentation mismatch):
+    // Swagger documents HTTP 405 Invalid input.
+    // All 16 tested input combinations returned HTTP 200.
+    // The documented error could not be reproduced, so the test is disabled until the API is fixed.
+    @Test(dataProvider = "invalidPetFormData", dataProviderClass = DataProviders.class, enabled = false)
+    public void updatePetWithInvalidFormDataNegativeTest(String invalidName, String invalidStatus) {
+        given()
+                .contentType(ContentType.URLENC)
+                .accept(ContentType.JSON)
+                .pathParam("petId", petId)
+                .formParam("name", invalidName)
+                .formParam("status", invalidStatus)
+                .when()
+                .post(ApiEndpoints.PET_BY_ID_URL)
+                .then()
+                .log().status()
+                .log().body()
+                .assertThat()
+                .statusCode(405);
+    }
 }

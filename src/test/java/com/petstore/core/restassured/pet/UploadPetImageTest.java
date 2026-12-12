@@ -75,7 +75,7 @@ public class UploadPetImageTest extends TestBase {
                 .body("message", containsString(additionalMetadata));
     }
 
-    @AfterMethod(enabled = false)
+    @AfterMethod
     public void deleteCreatedPet() {
         if (petIdToDelete == null) {
             return;

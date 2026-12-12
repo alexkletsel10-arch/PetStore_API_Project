@@ -1,9 +1,6 @@
 package com.petstore.constants;
 
 public final class ApiEndpoints {
-    public static final String BASE_URL = "https://petstore.swagger.io";
-    public static final String BASE_PATH = "/v2";
-
     // Pet
     public static final String PET = "/pet";
     public static final String PET_BY_ID_URL = PET + "/{petId}";

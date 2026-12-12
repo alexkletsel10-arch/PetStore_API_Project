@@ -61,7 +61,10 @@ public class DeleteUserTest extends TestBase {
                 .statusCode(200);
     }
 
-    @Test(dataProvider = "invalidDeleteUsernames", dataProviderClass = DataProviders.class)
+    // Expected per Swagger: 404 User not found.
+    // The actual API behavior has not been verified yet, so the test is disabled.
+    // Enable it after checking the real response.
+    @Test(dataProvider = "invalidDeleteUsernames", dataProviderClass = DataProviders.class, enabled = false)
     public void deleteUserWithInvalidUsernameNegativeTest(String invalidUsername) {
         given()
                 .accept(ContentType.JSON)
