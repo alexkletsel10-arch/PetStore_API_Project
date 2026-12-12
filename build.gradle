@@ -26,4 +26,6 @@ dependencies {
 
 test {
     useTestNG()
+    // Pass the environment name to the tests: ./gradlew test -Denv=local (default: prod)
+    systemProperty "env", System.getProperty("env", "prod")
 }

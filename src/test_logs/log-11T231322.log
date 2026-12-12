@@ -1,0 +1,12 @@
+23:13:23.016 [Test worker] INFO  com.petstore.core.TestBase -- Start test loginUserWithInvalidDataNegativeTest[noSuchLoginUser741, WrongPass123$]
+23:13:25.092 [Test worker] ERROR com.petstore.core.TestBase -- FAILED loginUserWithInvalidDataNegativeTest
+23:13:25.092 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+23:13:25.092 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+23:13:25.093 [Test worker] INFO  com.petstore.core.TestBase -- Start test loginUserWithInvalidDataNegativeTest[loginUserSam741, WrongPassword999]
+23:13:26.077 [Test worker] ERROR com.petstore.core.TestBase -- FAILED loginUserWithInvalidDataNegativeTest
+23:13:26.077 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+23:13:26.077 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+23:13:26.079 [Test worker] INFO  com.petstore.core.TestBase -- Start test loginUserWithInvalidDataNegativeTest[, ]
+23:13:27.160 [Test worker] ERROR com.petstore.core.TestBase -- FAILED loginUserWithInvalidDataNegativeTest
+23:13:27.161 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+23:13:27.161 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************

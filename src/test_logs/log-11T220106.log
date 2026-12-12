@@ -1,0 +1,12 @@
+22:01:06.696 [Test worker] INFO  com.petstore.core.TestBase -- Start test updateUserWithInvalidBodyNegativeTest[updNotFoundUser741852, Ghost, User]
+22:01:07.852 [Test worker] INFO  com.petstore.core.TestBase -- PASSED updateUserWithInvalidBodyNegativeTest
+22:01:07.852 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+22:01:07.852 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+22:01:07.853 [Test worker] INFO  com.petstore.core.TestBase -- Start test updateUserWithInvalidBodyNegativeTest[updMissingUserQa48, Missing, Person]
+22:01:08.655 [Test worker] INFO  com.petstore.core.TestBase -- PASSED updateUserWithInvalidBodyNegativeTest
+22:01:08.656 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+22:01:08.656 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+22:01:08.661 [Test worker] INFO  com.petstore.core.TestBase -- Start test updateUserWithInvalidBodyNegativeTest[updUnknownUser963258, Unknown, Tester]
+22:01:09.420 [Test worker] INFO  com.petstore.core.TestBase -- PASSED updateUserWithInvalidBodyNegativeTest
+22:01:09.420 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+22:01:09.420 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************

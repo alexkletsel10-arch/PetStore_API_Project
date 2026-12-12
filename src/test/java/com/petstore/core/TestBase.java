@@ -1,6 +1,6 @@
 package com.petstore.core;
 
-import com.petstore.constants.ApiEndpoints;
+import com.petstore.core.utils.ConfigReader;
 import io.restassured.RestAssured;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,8 +16,8 @@ public class TestBase {
 
     @BeforeMethod
     public void init(){
-        RestAssured.baseURI = ApiEndpoints.BASE_URL;
-        RestAssured.basePath = ApiEndpoints.BASE_PATH;
+        RestAssured.baseURI = ConfigReader.getProperty("base.url");
+        RestAssured.basePath = ConfigReader.getProperty("base.path");
     }
 
     @BeforeMethod

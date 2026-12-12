@@ -1,0 +1,20 @@
+13:37:05.059 [Test worker] INFO  com.petstore.core.TestBase -- Start test createUserSuccessTest[UserDto(id=1423780550, username=samSmolls, firstName=Sam, lastName=Smolls, email=sam.smolls@gmail.com, password=Sam12345$, phone=0501234567, userStatus=0)]
+13:37:06.255 [Test worker] INFO  com.petstore.core.TestBase -- PASSED createUserSuccessTest
+13:37:06.256 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+13:37:06.256 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+13:37:06.256 [Test worker] INFO  com.petstore.core.TestBase -- Start test createUserSuccessTest[UserDto(id=1376135169, username=tomBrown, firstName=Tom, lastName=Brown, email=tom.brown@gmail.com, password=Tom12345$, phone=0507654321, userStatus=0)]
+13:37:07.044 [Test worker] INFO  com.petstore.core.TestBase -- PASSED createUserSuccessTest
+13:37:07.044 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+13:37:07.044 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+13:37:07.048 [Test worker] INFO  com.petstore.core.TestBase -- Start test createUserSuccessTest[UserDto(id=2030589357, username=annaLevi, firstName=Anna, lastName=Levi, email=anna.levi@gmail.com, password=Anna12345$, phone=0502223344, userStatus=0)]
+13:37:07.859 [Test worker] INFO  com.petstore.core.TestBase -- PASSED createUserSuccessTest
+13:37:07.860 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+13:37:07.860 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+13:37:07.862 [Test worker] INFO  com.petstore.core.TestBase -- Start test createUserSuccessTest[UserDto(id=1681252128, username=davidCohen, firstName=David, lastName=Cohen, email=david.cohen@gmail.com, password=David12345$, phone=0503334455, userStatus=0)]
+13:37:08.639 [Test worker] INFO  com.petstore.core.TestBase -- PASSED createUserSuccessTest
+13:37:08.640 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+13:37:08.641 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+13:37:08.644 [Test worker] INFO  com.petstore.core.TestBase -- Start test createUserSuccessTest[UserDto(id=1027793990, username=mayaKatz, firstName=Maya, lastName=Katz, email=maya.katz@gmail.com, password=Maya12345$, phone=0504445566, userStatus=0)]
+13:37:09.429 [Test worker] INFO  com.petstore.core.TestBase -- PASSED createUserSuccessTest
+13:37:09.430 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+13:37:09.430 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************

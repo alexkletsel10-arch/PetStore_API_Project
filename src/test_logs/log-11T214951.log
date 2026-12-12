@@ -1,0 +1,12 @@
+21:49:51.406 [Test worker] INFO  com.petstore.core.TestBase -- Start test updateNonExistingUserNegativeTest[updNotFoundUser741852, Ghost, User]
+21:49:53.307 [Test worker] ERROR com.petstore.core.TestBase -- FAILED updateNonExistingUserNegativeTest
+21:49:53.307 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+21:49:53.307 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+21:49:53.308 [Test worker] INFO  com.petstore.core.TestBase -- Start test updateNonExistingUserNegativeTest[updMissingUserQa48, Missing, Person]
+21:49:54.412 [Test worker] ERROR com.petstore.core.TestBase -- FAILED updateNonExistingUserNegativeTest
+21:49:54.413 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+21:49:54.413 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+21:49:54.415 [Test worker] INFO  com.petstore.core.TestBase -- Start test updateNonExistingUserNegativeTest[updUnknownUser963258, Unknown, Tester]
+21:49:55.466 [Test worker] ERROR com.petstore.core.TestBase -- FAILED updateNonExistingUserNegativeTest
+21:49:55.467 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+21:49:55.467 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************

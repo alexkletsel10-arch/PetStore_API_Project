@@ -1,0 +1,8 @@
+22:25:34.282 [Test worker] INFO  com.petstore.core.TestBase -- Start test loginUserSuccessTest[loginUserSam741, Sam12345$]
+22:25:36.992 [Test worker] INFO  com.petstore.core.TestBase -- PASSED loginUserSuccessTest
+22:25:36.993 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+22:25:36.993 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+22:25:36.994 [Test worker] INFO  com.petstore.core.TestBase -- Start test loginUserSuccessTest[loginUserTom852, Tom12345$]
+22:25:38.012 [Test worker] INFO  com.petstore.core.TestBase -- PASSED loginUserSuccessTest
+22:25:38.013 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+22:25:38.013 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************

@@ -1,0 +1,8 @@
+21:38:42.725 [Test worker] INFO  com.petstore.core.TestBase -- Start test updateUserSuccessTest[samSmolls, Sam12345$, Samuel, Smollson, samuel.smollson@gmail.com, 0509876543, 1]
+21:38:46.080 [Test worker] INFO  com.petstore.core.TestBase -- PASSED updateUserSuccessTest
+21:38:46.080 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+21:38:46.081 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+21:38:46.083 [Test worker] INFO  com.petstore.core.TestBase -- Start test updateUserSuccessTest[tomBrown, Tom12345$, Thomas, Browning, thomas.browning@gmail.com, 0501112233, 1]
+21:38:49.038 [Test worker] INFO  com.petstore.core.TestBase -- PASSED updateUserSuccessTest
+21:38:49.038 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+21:38:49.038 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************

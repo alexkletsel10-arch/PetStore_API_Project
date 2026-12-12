@@ -215,4 +215,111 @@ public class DataProviders {
 
         return list.iterator();
     }
+
+    @DataProvider(name = "updateUser")
+    public static Iterator<Object[]> updateUser() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/updateUsers.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+                list.add(new Object[]{split[0], split[1], split[2], split[3], split[4], split[5], Integer.parseInt(split[6])});
+                line = reader.readLine();
+            }
+        }
+
+        return list.iterator();
+    }
+
+    @DataProvider(name = "updateNonExistingUser")
+    public static Iterator<Object[]> updateNonExistingUser() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/updateNonExistingUsers.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+                list.add(new Object[]{split[0], split[1], split[2]});
+                line = reader.readLine();
+            }
+        }
+
+        return list.iterator();
+    }
+
+    @DataProvider(name = "loginUser")
+    public static Iterator<Object[]> loginUser() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/loginUsers.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+                list.add(new Object[]{split[0], split[1]});
+                line = reader.readLine();
+            }
+        }
+
+        return list.iterator();
+    }
+
+    @DataProvider(name = "invalidLoginUser")
+    public static Iterator<Object[]> invalidLoginUser() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/invalidLoginUsers.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+                list.add(new Object[]{split[0], split[1]});
+                line = reader.readLine();
+            }
+        }
+
+        return list.iterator();
+    }
+
+    @DataProvider(name = "deleteUser")
+    public static Iterator<Object[]> deleteUser() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/deleteUsers.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                String[] split = line.split(",", -1);
+                list.add(new Object[]{split[0], split[1], split[2], split[3], split[4], split[5], Integer.parseInt(split[6])});
+                line = reader.readLine();
+            }
+        }
+
+        return list.iterator();
+    }
+
+    @DataProvider(name = "invalidDeleteUsernames")
+    public static Iterator<Object[]> invalidDeleteUsernames() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+        File file = new File("src/test/resources/testdata/invalidDeleteUsernames.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+
+            while (line != null) {
+                list.add(new Object[]{line});
+                line = reader.readLine();
+            }
+        }
+
+        return list.iterator();
+    }
 }

@@ -1,0 +1,12 @@
+13:53:03.918 [Test worker] INFO  com.petstore.core.TestBase -- Start test deleteUserWithInvalidUsernameNegativeTest[ ]
+13:53:05.394 [Test worker] ERROR com.petstore.core.TestBase -- FAILED deleteUserWithInvalidUsernameNegativeTest
+13:53:05.394 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+13:53:05.394 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+13:53:05.395 [Test worker] INFO  com.petstore.core.TestBase -- Start test deleteUserWithInvalidUsernameNegativeTest[!@#$%^&*]
+13:53:06.549 [Test worker] ERROR com.petstore.core.TestBase -- FAILED deleteUserWithInvalidUsernameNegativeTest
+13:53:06.549 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+13:53:06.550 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+13:53:06.553 [Test worker] INFO  com.petstore.core.TestBase -- Start test deleteUserWithInvalidUsernameNegativeTest[user name with spaces]
+13:53:07.585 [Test worker] ERROR com.petstore.core.TestBase -- FAILED deleteUserWithInvalidUsernameNegativeTest
+13:53:07.585 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+13:53:07.585 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************

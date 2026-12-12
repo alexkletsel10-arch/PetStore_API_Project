@@ -1,0 +1,12 @@
+23:24:04.240 [Test worker] INFO  com.petstore.core.TestBase -- Start test logoutUserSuccessTest[loginUserSam741, Sam12345$]
+23:24:06.558 [Test worker] INFO  com.petstore.core.TestBase -- PASSED logoutUserSuccessTest
+23:24:06.558 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+23:24:06.558 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+23:24:06.560 [Test worker] INFO  com.petstore.core.TestBase -- Start test logoutUserSuccessTest[loginUserTom852, Tom12345$]
+23:24:08.297 [Test worker] INFO  com.petstore.core.TestBase -- PASSED logoutUserSuccessTest
+23:24:08.297 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+23:24:08.297 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
+23:24:08.306 [Test worker] INFO  com.petstore.core.TestBase -- Start test logoutUserSuccessTest[loginUserAnna963, Anna12345$]
+23:24:10.063 [Test worker] INFO  com.petstore.core.TestBase -- PASSED logoutUserSuccessTest
+23:24:10.064 [Test worker] INFO  com.petstore.core.TestBase -- Stop test
+23:24:10.065 [Test worker] INFO  com.petstore.core.TestBase -- ********************************************************
