@@ -172,12 +172,14 @@ public class DataProviders {
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line = reader.readLine();
 
+            // A unique suffix is added to the username so the test user does not clash
+            // with users created by other people on the shared public Petstore server
             while (line != null) {
                 String[] split = line.split(",", -1);
 
                 UserDto user = UserDto.builder()
                         .id(ThreadLocalRandom.current().nextInt(1, Integer.MAX_VALUE))
-                        .username(split[0])
+                        .username(split[0] + System.currentTimeMillis())
                         .firstName(split[1])
                         .lastName(split[2])
                         .email(split[3])
