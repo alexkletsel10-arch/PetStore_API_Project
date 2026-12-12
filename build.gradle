@@ -26,6 +26,18 @@ dependencies {
 
 test {
     useTestNG()
-    // Pass the environment name to the tests: ./gradlew test -Denv=local (default: prod)
+    // Pass the environment name to the tests: ./gradlew test -Denv=staging (dev, staging, prod; default: prod)
+    systemProperty "env", System.getProperty("env", "prod")
+}
+
+// Smoke suite: ./gradlew smokeTests (or ./gradlew smokeTests -Denv=staging)
+tasks.register('smokeTests', Test) {
+    description = 'Runs the smoke test suite from src/test/resources/smoke.xml'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useTestNG() {
+        suites 'src/test/resources/smoke.xml'
+    }
     systemProperty "env", System.getProperty("env", "prod")
 }
